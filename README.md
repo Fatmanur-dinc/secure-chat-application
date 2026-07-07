@@ -1,4 +1,4 @@
-Haklısın, yukarıda kalınca aramakla uğraşma hiç. Hemen aşağıda tertemiz bir şekilde yeniden paylaşıyorum.Tek yapman gereken aşağıdaki kutunun içindeki tüm metni kopyalayıp, GitHub'daki o kalem ikonuna bastıktan sonra açılan sayfaya yapıştırmak ve yeşil butonla kaydetmek:Markdown# 💬 FinalProject-Chat: Multi-Threaded TCP/UDP Chat System
+💬 FinalProject-Chat: Multi-Threaded TCP/UDP Chat System
 
 [![Python Version](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)]()
