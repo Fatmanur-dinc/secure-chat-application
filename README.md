@@ -1,62 +1,68 @@
-💬 FinalProject-Chat: Multi-Threaded TCP/UDP Chat System
+# 💬 Multi-Threaded TCP/UDP Chat Application
 
 [![Python Version](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)]()
-[![Socket](https://img.shields.io/badge/sockets-TCP%20%2F%20UDP-orange.svg)]()
+[![Sockets](https://img.shields.io/badge/sockets-TCP%20%2F%20UDP-orange.svg)]()
 
-A robust, multi-threaded client-server chat application implemented in Python. It features a Tkinter-based Graphical User Interface (GUI), private messaging (whispering), and a highly reliable, custom file-transfer engine operating over UDP using the **Selective Repeat Algorithm**.
+A multi-threaded client-server chat application built with Python. Features a custom Tkinter GUI, private messaging, and a fast, reliable file-transfer engine running over UDP via the Selective Repeat Algorithm.
 
 <p align="center">
-  <img src="https://media.giphy.com/media/0SVFGSQcWrFPL0cxcQ/giphy.gif" width="600" alt="Chat Application Demo" />
+  <img src="[https://media.giphy.com/media/0SVFGSQcWrFPL0cxcQ/giphy.gif](https://media.giphy.com/media/0SVFGSQcWrFPL0cxcQ/giphy.gif)" width="600" alt="Chat Application Demo" />
 </p>
 
 ---
 
-## 💻 About the Project
+### 💻 System Overview
 
-This system architecture consists of a centralized server and multiple interconnected clients. The server acts as a central hub, orchestrating client requests and distributing chat messages to all active participants in real-time.
+This project implements a centralized server architecture that handles multiple client connections simultaneously. While standard messages flow over a stable TCP socket, file downloads use a custom-built, reliable UDP protocol to guarantee both speed and delivery success.
 
-Beyond standard text messaging, the core highlight of this project is its **reliable file delivery mechanism over a UDP socket**. To maximize throughput while ensuring zero packet loss, a custom **Selective Repeat Algorithm** and a **Three-Way Handshake** protocol were built directly over UDP, balancing raw speed with network reliability.
-
-### ⚙️ Architecture & Core Mechanics
-- **Control & Chat Channel (TCP):** The server listens on a predefined port. Clients authenticate and establish a continuous TCP stream connection. Upon acceptance, the server allocates a dedicated listener thread for each individual client.
-- **Data Transfer Channel (UDP):** File downloads bypass the TCP stream to prevent choking the chat. Instead, they spin up a separate UDP socket utilizing dynamic windowing for fast and reliable data transmission.
+* **Chat Channel (TCP):** Multi-threaded connection architecture where the server generates a dedicated thread for every online user.
+* **File Channel (UDP):** Implements a custom 3-Way Handshake and the Selective Repeat Algorithm to handle packet losses seamlessly without choking the main chat stream.
 
 ---
 
-## 🛠️ The Core Algorithm: Reliable UDP via Selective Repeat
-
-Since standard UDP packets are capped at 64KB and inherently unreliable, files are split into sequenced data packets. The destination client reassembles these fragments in the correct chronological order. 
-
-To mitigate packet loss without sacrificing the speed benefits of UDP, the **Selective Repeat** mechanism functions as follows:
-1. **Handshake:** A custom 3-way handshake initializes the UDP connection.
-2. **Sliding Window:** Transmission starts with a baseline window size of 4 packets.
-3. **Targeted ACKs:** The client explicitly transmits an acknowledgement (ACK) containing the specific sequence number received.
-4. **Dynamic Congestion Control:** Valid ACKs shift the window forward and dynamically expand the window size. Missing ACKs or timeouts trigger immediate packet shrinking and prompt retransmission **only** for the specific dropped packets.
-
----
-
-## 📁 Repository Structure
+### 📁 Project Architecture
 
 ```text
 FinalProject-Chat/
 │
 ├── src/
-│   ├── Client/                 # Client-side source code
-│   │   ├── ChatGUI.py          # Tkinter Graphic User Interface
-│   │   ├── SocketHandler.py    # Client socket I/O manager
-│   │   ├── RunClient.py        # Client entry point
-│   │   └── ...
+│   ├── Client/              # Client application layer
+│   │   ├── ChatGUI.py       # Tkinter user interface
+│   │   ├── SocketHandler.py # Client-side dynamic socket I/O
+│   │   └── RunClient.py     # Main client entry point
 │   │
-│   └── Server/                 # Server-side source code
-│       ├── HandleClients.py    # Client request orchestrator
-│       ├── SocketHandler.py    # Server socket I/O manager
-│       ├── RunServer.py        # Server bootstrap entry point
-│       └── ...
+│   └── Server/              # Server management layer
+│       ├── HandleClients.py # Request routing and multi-threading
+│       ├── SocketHandler.py # Server-side socket controller
+│       └── RunServer.py     # Main server bootstrap point
 │
 ├── .gitignore
 └── README.md
-🚀 Getting Started & ExecutionPrerequisitesPython: Version 3.10GUI Dependency:Windows 10: pip install tkLinux: sudo apt-get install python-tkRunning the ApplicationStart the Server:Navigate into the server directory and initialize the background controller:Shellpython3 RunServer.py
-Launch a Client:Open a new terminal session, navigate to the client folder, and run:Shellpython3 RunClient.py
-Simulate a Network Performance Test:To test concurrency with multiple users across a local network, execute:Shellpython3 RunMultipleClients.py
-🎨 Interface & Command GuideLogin AuthenticationUsername: Single-word alphanumeric string.Server IP: Input the host's IPv4 address (found via ipconfig or ifconfig). Leave empty or type localhost if running locally.Chat FunctionalitiesDisconnect: Safely terminates the socket connection.Download File: Prompts a pop-up input to request explicit file downloads from the server's storage repository.Show Commands: Toggles the in-app terminal help menu.Terminal CommandsCommandAction/usersLists all active peers currently authenticated in the chatroom./filesFetches a list of downloadable assets hosted on the server./whisper <name> <msg>Dispatches an isolated private message to a specific user./disconnectTerminals the application and severs the server link.Original implementation codebase structured by Ori Howard.
+
+🚀 Getting Started
+Prerequisites
+Python 3.10+
+GUI Dependencies:
+  Windows: pip install tk
+  Linux: sudo apt-get install python-tk
+
+How to Run
+Start the Server:
+python3 RunServer.py
+
+Launch the Client:
+python3 RunClient.py
+
+Simulate Concurrency (Optional):
+python3 RunMultipleClients.py
+
+
+🎨 In-App TerminalCommands
+Command                Action
+/users                 Lists all online members in the chatroom.
+/files                 Fetches downloadable files hosted on the server.
+/whisper <name> <msg>  Sends a private direct message to a specific user.
+/disconnectTerminals   the app session and closes sockets safely.
+
+Original implementation codebase structured by Ori Howard.
